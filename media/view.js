@@ -9,6 +9,7 @@
   const platform = /mac/i.test(agent) ? 'mac' : /win/i.test(agent) ? 'win' : 'linux';
 
   let items = [];
+  let activeId = null;
 
   function el(tag, props = {}, ...children) {
     const node = Object.assign(document.createElement(tag), props);
@@ -40,18 +41,26 @@
     const name = el('span', { className: 'name' }, el('span', { textContent: item.label }));
     if (item.note) name.append(el('span', { className: 'note', textContent: item.note }));
 
-    const li = el('li', { className: 'row' }, name, keyCaps(item.keys));
+    const li = el('li', { className: 'row', tabIndex: -1 }, name, keyCaps(item.keys));
     li.dataset.id = item.id;
     return li;
   }
 
   function render() {
+    const hadFocus = document.activeElement && document.activeElement.closest('.row');
     const q = query();
     const shown = items.filter((i) => matches(i, q));
 
     list.replaceChildren(
       ...shown.map((i) => row(i))
     );
+    if (!shown.some((i) => i.id === activeId)) activeId = null;
+    const active = rowOf(activeId) || list.querySelector('.row');
+    if (active) {
+      active.tabIndex = 0;
+      if (hadFocus) active.focus({ preventScroll: true });
+    }
+
     empty.hidden = shown.length > 0;
     if (!shown.length) {
       if (items.length) {
@@ -60,6 +69,14 @@
         empty.replaceChildren(el('p', { textContent: 'ショートカットがありません。上の + から追加できます。' }));
       }
     }
+  }
+
+  const rowOf = (id) => [...list.querySelectorAll('.row')].find((r) => r.dataset.id === id) || null;
+
+  function setActive(r) {
+    list.querySelectorAll('.row[tabindex="0"]').forEach((x) => (x.tabIndex = -1));
+    r.tabIndex = 0;
+    activeId = r.dataset.id;
   }
 
 
@@ -77,7 +94,34 @@
       filter.value = '';
       saveFilter();
       render();
+    } else if (e.key === 'ArrowDown') {
+      const first = list.querySelector('.row');
+      if (first) {
+        e.preventDefault();
+        setActive(first);
+        first.focus();
+      }
     }
+  });
+
+  list.addEventListener('focusin', (e) => {
+    const r = e.target.closest('.row');
+    if (r) setActive(r);
+  });
+  list.addEventListener('keydown', (e) => {
+    const r = e.target;
+    if (!r.classList.contains('row')) return;
+    const rows = [...list.querySelectorAll('.row')];
+    const at = rows.indexOf(r);
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      const to = rows[at + (e.key === 'ArrowUp' ? -1 : 1)];
+      if (to) to.focus();
+      else if (e.key === 'ArrowUp') filter.focus();
+    } else {
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
   });
 
   window.addEventListener('message', ({ data }) => {
