@@ -7,7 +7,17 @@
     alt: 'alt', option: 'alt', opt: 'alt', '⌥': 'alt',
     cmd: 'cmd', command: 'cmd', meta: 'cmd', win: 'cmd', windows: 'cmd', super: 'cmd', '⌘': 'cmd',
   };
+  const LABELS = {
+    mac: { ctrl: '⌃', shift: '⇧', alt: '⌥', cmd: '⌘' },
+    win: { ctrl: 'Ctrl', shift: 'Shift', alt: 'Alt', cmd: 'Win' },
+    linux: { ctrl: 'Ctrl', shift: 'Shift', alt: 'Alt', cmd: 'Super' },
+  };
   const ORDER = ['ctrl', 'shift', 'alt', 'cmd'];
+  const NAMED = {
+    up: '↑', down: '↓', left: '←', right: '→', enter: 'Enter', space: 'Space', tab: 'Tab',
+    escape: 'Esc', backspace: 'Backspace', delete: 'Delete', insert: 'Insert',
+    home: 'Home', end: 'End', pageup: 'PageUp', pagedown: 'PageDown',
+  };
   const ALIASES = {
     esc: 'escape', return: 'enter', del: 'delete', ins: 'insert', pgup: 'pageup', pgdn: 'pagedown',
     '↑': 'up', '↓': 'down', '←': 'left', '→': 'right',
@@ -44,7 +54,20 @@
       })
       .join(' ');
   }
-  const api = { normalize };
+
+  /** 表示用のキー名。["Ctrl","K"],["Ctrl","S"] のように、続けて押す単位で分ける。 */
+  function caps(keys, platform) {
+    return keys.split(' ').filter(Boolean).map((s) => {
+      const { mods, key } = parseStroke(s);
+      const name = NAMED[key] || (key.length === 1 || /^f\d+$/.test(key) ? key.toUpperCase() : key);
+      return [...ORDER.filter((m) => mods.has(m)).map((m) => LABELS[platform][m]), name].filter(Boolean);
+    });
+  }
+
+  const text = (keys, platform) =>
+    caps(keys, platform).map((c) => c.join(platform === 'mac' ? '' : '+')).join(' ');
+
+  const api = { normalize, caps, text };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Keys = api;
 })(globalThis);
