@@ -5,6 +5,7 @@
   const list = $('list');
   const empty = $('empty');
   const toast = $('toast');
+  const addSlot = $('add-slot');
 
   const agent = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
   const platform = /mac/i.test(agent) ? 'mac' : /win/i.test(agent) ? 'win' : 'linux';
@@ -190,6 +191,8 @@
         render();
         const r = rowOf(item.id);
         if (r) r.focus();
+      } else {
+        addSlot.replaceChildren();
       }
     }
     f.addEventListener('keydown', (e) => {
@@ -216,6 +219,12 @@
         item.note = '';
         close();
         vscode.postMessage({ type: 'edit', id: item.id, label, keys: value });
+      } else {
+        filter.value = '';
+        saveFilter();
+        close();
+        window.scrollTo(0, 0);
+        vscode.postMessage({ type: 'add', label, keys: value });
       }
     };
     setTimeout(() => {
@@ -226,11 +235,21 @@
   }
 
   function openEdit(id) {
+    addSlot.replaceChildren();
     list.querySelectorAll('.editing').forEach((n) => n.remove());
     editingId = id;
     render();
     const li = list.querySelector('.editing');
     if (li) li.scrollIntoView({ block: 'nearest' });
+  }
+
+  function openAdd() {
+    if (editingId) {
+      editingId = null;
+      render();
+    }
+    if (!addSlot.firstChild) addSlot.append(form(null));
+    window.scrollTo(0, 0);
   }
 
   // ---- 削除の取り消し ----
@@ -352,6 +371,7 @@
       if (editingId && !items.some((i) => i.id === editingId)) editingId = null;
       render();
     } else if (data.type === 'deleted') showDeleted(data.id, data.label);
+    else if (data.type === 'openAdd') openAdd();
   });
 
   vscode.postMessage({ type: 'ready', platform });

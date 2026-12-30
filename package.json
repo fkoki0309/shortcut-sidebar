@@ -36,6 +36,23 @@
           "icon": "media/activitybar.svg"
         }
       ]
+    },
+    "commands": [
+      {
+        "command": "shortcutSidebar.add",
+        "category": "ショートカット一覧",
+        "title": "ショートカットを追加",
+        "icon": "$(add)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "shortcutSidebar.add",
+          "when": "view == shortcutSidebar.list",
+          "group": "navigation@1"
+        }
+      ]
     }
   }
 }

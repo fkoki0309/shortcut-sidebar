@@ -51,6 +51,7 @@ class ShortcutView {
 </head>
 <body>
 <div class="search"><input id="filter" type="text" placeholder="名前やキーで絞り込み" aria-label="名前やキーで絞り込み" spellcheck="false" autocomplete="off"></div>
+<div id="add-slot"></div>
 <ul id="list" aria-label="ショートカット一覧"></ul>
 <div id="empty" class="empty" hidden></div>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -92,6 +93,9 @@ class ShortcutView {
       case 'edit':
         await this.update(store.edit(this.state, m.id, this.platform, m.label, m.keys));
         break;
+      case 'add':
+        await this.update(store.add(this.state, `custom:${crypto.randomUUID()}`, this.platform, m.label, m.keys));
+        break;
     }
   }
 
@@ -101,12 +105,19 @@ class ShortcutView {
     await this.update(store.remove(this.state, id));
     this.send({ type: 'deleted', id, label: item.label });
   }
+
+  async add() {
+    await vscode.commands.executeCommand(`${VIEW_ID}.focus`);
+    this.send({ type: 'openAdd' });
+  }
 }
 
 function activate(context) {
   const view = new ShortcutView(context);
+  const command = (id, fn) => vscode.commands.registerCommand(`shortcutSidebar.${id}`, fn);
   context.subscriptions.push(
     vscode.window.registerWebviewViewProvider(VIEW_ID, view),
+    command('add', () => view.add()),
   );
 }
 
