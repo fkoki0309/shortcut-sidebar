@@ -45,6 +45,7 @@ class ShortcutView {
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource}; script-src 'nonce-${nonce}';">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="${uri('view.css')}">
 <title>ショートカット一覧</title>
 </head>
 <body>
