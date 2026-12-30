@@ -65,6 +65,10 @@
       {
         "command": "shortcutSidebar.item.keybinding",
         "title": "実際のキー割り当てを変更..."
+      },
+      {
+        "command": "shortcutSidebar.item.delete",
+        "title": "一覧から削除"
       }
     ],
     "menus": {
@@ -100,6 +104,11 @@
           "command": "shortcutSidebar.item.keybinding",
           "when": "webviewId == 'shortcutSidebar.list' && webviewSection == 'item' && builtin",
           "group": "2_key@1"
+        },
+        {
+          "command": "shortcutSidebar.item.delete",
+          "when": "webviewId == 'shortcutSidebar.list' && webviewSection == 'item'",
+          "group": "3_delete@1"
         }
       ],
       "commandPalette": [
@@ -113,6 +122,10 @@
         },
         {
           "command": "shortcutSidebar.item.keybinding",
+          "when": "false"
+        },
+        {
+          "command": "shortcutSidebar.item.delete",
           "when": "false"
         }
       ]
