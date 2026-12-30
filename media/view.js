@@ -10,6 +10,7 @@
   const platform = /mac/i.test(agent) ? 'mac' : /win/i.test(agent) ? 'win' : 'linux';
 
   let items = [];
+  let editingId = null;
   let activeId = null;
   let dragId = null;
 
@@ -29,6 +30,7 @@
     svg.append(p);
     return svg;
   }
+  const PENCIL = 'M10.8 2.7l2.5 2.5M3 13l.7-3.2 7.6-7.6a1 1 0 0 1 1.4 0l1.1 1.1a1 1 0 0 1 0 1.4l-7.6 7.6L3 13z';
   const TRASH = 'M2.5 4h11M6 4V2.5h4V4M4 4l.6 9.5h6.8L12 4M6.6 6.5v4.5M9.4 6.5v4.5';
 
   function keyCaps(keys) {
@@ -52,14 +54,15 @@
 
   // ---- 一覧 ----
   function row(item, draggable) {
+    const editButton = el('button', { type: 'button', title: '編集', onclick: () => openEdit(item.id) }, icon(PENCIL));
     const deleteButton = el('button', { type: 'button', title: '一覧から削除', onclick: () => remove(item.id) }, icon(TRASH));
-    for (const b of [deleteButton]) {
+    for (const b of [editButton, deleteButton]) {
       b.tabIndex = -1;
       b.setAttribute('aria-label', `${item.label}: ${b.title}`);
     }
     const name = el('span', { className: 'name' }, el('span', { textContent: item.label }));
     if (item.note) name.append(el('span', { className: 'note', textContent: item.note }));
-    name.append(el('span', { className: 'actions' }, deleteButton));
+    name.append(el('span', { className: 'actions' }, editButton, deleteButton));
 
     const li = el('li', { className: 'row', draggable, tabIndex: -1 }, name, keyCaps(item.keys));
     li.dataset.id = item.id;
@@ -69,10 +72,11 @@
   function render() {
     const hadFocus = document.activeElement && document.activeElement.closest('.row');
     const q = query();
-    const shown = items.filter((i) => matches(i, q));
+    const shown = items.filter((i) => i.id === editingId || matches(i, q));
+    const openForm = editingId && list.querySelector('form');
 
     list.replaceChildren(
-      ...shown.map((i) => row(i, !q))
+      ...shown.map((i) => (i.id === editingId ? el('li', { className: 'editing' }, openForm || form(i)) : row(i, !q)))
     );
     if (!shown.some((i) => i.id === activeId)) activeId = null;
     const active = rowOf(activeId) || list.querySelector('.row');
@@ -115,6 +119,72 @@
     items.splice(at, 0, item);
     render();
     vscode.postMessage({ type: 'move', id, beforeId });
+  }
+
+  // ---- 追加・編集フォーム ----
+  function form(item) {
+    const name = el('input', { type: 'text', value: item ? item.label : '', placeholder: '例: 行を削除', spellcheck: false });
+    const keys = el('input', { type: 'text', value: item ? Keys.text(item.keys, platform) : '', spellcheck: false, autocomplete: 'off' });
+    keys.placeholder = platform === 'mac' ? '例: cmd+shift+k' : '例: Ctrl+Shift+K';
+    const error = el('p', { className: 'error', hidden: true });
+    error.setAttribute('role', 'alert');
+
+    const f = el('form', { className: 'form' },
+      el('label', {}, '名前', name),
+      el('label', {}, 'キー', keys),
+      error,
+      el('p', { className: 'hint', textContent: 'この一覧の表示だけが変わります。VS Code のキー割り当ては変わりません。' }),
+      el('div', { className: 'buttons' },
+        el('button', { type: 'submit', className: 'primary', textContent: item ? '保存' : '追加' }),
+        el('button', { type: 'button', className: 'secondary', textContent: 'キャンセル', onclick: close }))
+    );
+    function close() {
+      if (item) {
+        editingId = null;
+        activeId = item.id;
+        render();
+        const r = rowOf(item.id);
+        if (r) r.focus();
+      }
+    }
+    f.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !e.isComposing) {
+        e.stopPropagation();
+        close();
+      }
+    });
+    f.onsubmit = (e) => {
+      e.preventDefault();
+      const label = name.value.trim();
+      const value = Keys.normalize(keys.value);
+      const missing = !label ? name : !value ? keys : null;
+      error.hidden = !missing;
+      if (missing) {
+        error.textContent = missing === name ? '名前を入力してください。' : 'キーを入力してください。';
+        missing.focus();
+        return;
+      }
+      if (item) {
+        item.label = label;
+        item.keys = value;
+        item.note = '';
+        close();
+        vscode.postMessage({ type: 'edit', id: item.id, label, keys: value });
+      }
+    };
+    setTimeout(() => {
+      name.focus();
+      name.select();
+    });
+    return f;
+  }
+
+  function openEdit(id) {
+    list.querySelectorAll('.editing').forEach((n) => n.remove());
+    editingId = id;
+    render();
+    const li = list.querySelector('.editing');
+    if (li) li.scrollIntoView({ block: 'nearest' });
   }
 
   // ---- 削除の取り消し ----
@@ -160,6 +230,10 @@
     const r = e.target.closest('.row');
     if (r) setActive(r);
   });
+  list.addEventListener('dblclick', (e) => {
+    const r = e.target.closest('.row');
+    if (r && !e.target.closest('button')) openEdit(r.dataset.id);
+  });
   list.addEventListener('keydown', (e) => {
     const r = e.target;
     if (!r.classList.contains('row')) return;
@@ -178,6 +252,8 @@
       const to = rows[at + (e.key === 'ArrowUp' ? -1 : 1)];
       if (to) to.focus();
       else if (e.key === 'ArrowUp') filter.focus();
+    } else if (e.key === 'Enter' || e.key === 'F2') {
+      openEdit(id);
     } else if (e.key === 'Delete' || (platform === 'mac' && e.key === 'Backspace')) {
       remove(id);
     } else {
@@ -227,6 +303,7 @@
   window.addEventListener('message', ({ data }) => {
     if (data.type === 'items') {
       items = data.items;
+      if (editingId && !items.some((i) => i.id === editingId)) editingId = null;
       render();
     } else if (data.type === 'deleted') showDeleted(data.id, data.label);
   });

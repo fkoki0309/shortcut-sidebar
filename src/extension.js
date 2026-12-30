@@ -89,6 +89,9 @@ class ShortcutView {
       case 'move':
         await this.update(store.move(this.state, m.id, m.beforeId));
         break;
+      case 'edit':
+        await this.update(store.edit(this.state, m.id, this.platform, m.label, m.keys));
+        break;
     }
   }
 
