@@ -10,6 +10,7 @@ class ShortcutView {
     this.context = context;
     this.view = undefined;
     this.ready = false;
+    this.pending = [];
     this.platform = { darwin: 'mac', win32: 'win' }[process.platform] || 'linux';
   }
 
@@ -64,6 +65,11 @@ class ShortcutView {
     }
   }
 
+  /** 画面の準備ができていなければ、できてから送る。 */
+  send(message) {
+    if (this.ready) this.view.webview.postMessage(message);
+    else this.pending.push(message);
+  }
 
   async onMessage(m) {
     switch (m.type) {
@@ -71,6 +77,7 @@ class ShortcutView {
         this.platform = m.platform;
         this.ready = true;
         this.render();
+        this.pending.splice(0).forEach((p) => this.view.webview.postMessage(p));
         break;
       case 'delete':
         await this.delete(m.id);
