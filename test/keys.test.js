@@ -24,3 +24,12 @@ test('OS に合わせて表示する', () => {
   assert.equal(Keys.text('ctrl+k ctrl+s', 'win'), 'Ctrl+K Ctrl+S');
   assert.deepEqual(Keys.caps('ctrl++', 'win'), [['Ctrl', '+']]);
 });
+
+test('押したキーを読み取る', () => {
+  const press = (o) => Keys.fromEvent({ key: '', code: '', ctrlKey: false, shiftKey: false, altKey: false, metaKey: false, ...o });
+  assert.equal(press({ key: 'P', code: 'KeyP', ctrlKey: true, shiftKey: true }), 'ctrl+shift+p');
+  assert.equal(press({ key: 'Process', code: 'KeyP', ctrlKey: true }), 'ctrl+p', '日本語入力中');
+  assert.equal(press({ key: 'å', code: 'KeyA', altKey: true }), 'alt+a', 'Mac の Option 併用時');
+  assert.equal(press({ key: 'ArrowUp', code: 'ArrowUp', altKey: true }), 'alt+up');
+  assert.equal(press({ key: 'Control', code: 'ControlLeft', ctrlKey: true }), '', '修飾キーだけ');
+});
