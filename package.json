@@ -12,6 +12,10 @@
   "categories": [
     "Other"
   ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
   "main": "./src/extension.js",
   "activationEvents": [],
   "scripts": {
