@@ -42,3 +42,6 @@ kbd {
   white-space: nowrap;
 }
 
+.empty { padding: 12px; color: var(--vscode-descriptionForeground); }
+.empty p { margin: 0 0 10px; }
+

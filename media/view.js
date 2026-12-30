@@ -40,6 +40,9 @@
       ...items.map((i) => row(i))
     );
     empty.hidden = items.length > 0;
+    if (!items.length) {
+      empty.replaceChildren(el('p', { textContent: 'ショートカットがありません。上の + から追加できます。' }));
+    }
   }
 
   window.addEventListener('message', ({ data }) => {
