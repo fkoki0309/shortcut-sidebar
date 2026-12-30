@@ -57,6 +57,10 @@
       {
         "command": "shortcutSidebar.item.edit",
         "title": "編集"
+      },
+      {
+        "command": "shortcutSidebar.item.top",
+        "title": "一番上へ移動"
       }
     ],
     "menus": {
@@ -82,11 +86,20 @@
           "command": "shortcutSidebar.item.edit",
           "when": "webviewId == 'shortcutSidebar.list' && webviewSection == 'item'",
           "group": "1_edit@1"
+        },
+        {
+          "command": "shortcutSidebar.item.top",
+          "when": "webviewId == 'shortcutSidebar.list' && webviewSection == 'item'",
+          "group": "1_edit@2"
         }
       ],
       "commandPalette": [
         {
           "command": "shortcutSidebar.item.edit",
+          "when": "false"
+        },
+        {
+          "command": "shortcutSidebar.item.top",
           "when": "false"
         }
       ]

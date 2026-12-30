@@ -147,6 +147,7 @@ function activate(context) {
     command('restore', () => view.restore()),
     command('reset', () => view.reset()),
     command('item.edit', (c) => c && view.send({ type: 'openEdit', id: c.itemId })),
+    command('item.top', (c) => c && view.update(store.move(view.state, c.itemId, view.state.order[0]))),
   );
 }
 
