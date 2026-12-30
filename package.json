@@ -12,7 +12,30 @@
   "categories": [
     "Other"
   ],
+  "main": "./src/extension.js",
+  "activationEvents": [],
   "scripts": {
     "test": "node --test test/*.test.js"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "shortcutSidebar",
+          "title": "ショートカット",
+          "icon": "media/activitybar.svg"
+        }
+      ]
+    },
+    "views": {
+      "shortcutSidebar": [
+        {
+          "id": "shortcutSidebar.list",
+          "name": "ショートカット",
+          "type": "webview",
+          "icon": "media/activitybar.svg"
+        }
+      ]
+    }
   }
 }
