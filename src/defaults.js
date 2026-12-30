@@ -40,6 +40,12 @@ const rows = [
   ['workbench.view.explorer', 'エクスプローラーを表示', 'ctrl+shift+e', 'shift+cmd+e'],
   ['workbench.view.scm', 'ソース管理 (Git) を表示', 'ctrl+shift+g', 'ctrl+shift+g'],
   ['workbench.view.extensions', '拡張機能を表示', 'ctrl+shift+x', 'shift+cmd+x'],
+  ['editor.action.marker.nextInFiles', '次のエラー・警告へ移動', 'f8', 'f8'],
+  ['workbench.action.debug.start', 'デバッグを開始', 'f5', 'f5'],
+  ['editor.debug.action.toggleBreakpoint', 'ブレークポイントの切り替え', 'f9', 'f9'],
+  ['workbench.action.debug.stepOver', 'ステップオーバー', 'f10', 'f10'],
+  ['workbench.action.debug.stepInto', 'ステップイン', 'f11', 'f11'],
+  ['workbench.action.debug.stop', 'デバッグを停止', 'shift+f5', 'shift+f5'],
 ];
 
 module.exports = rows.map(([id, label, win, mac, linux, note]) => ({
