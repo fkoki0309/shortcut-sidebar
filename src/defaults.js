@@ -58,6 +58,15 @@ const rows = [
   ['editor.unfold', '折りたたみを開く', 'ctrl+shift+]', 'alt+cmd+]'],
   ['workbench.action.showAllSymbols', '全ファイルから関数などを検索', 'ctrl+t', 'cmd+t'],
   ['editor.action.toggleWordWrap', '行の折り返しの切り替え', 'alt+z', 'alt+z'],
+  ['markdown.showPreviewToSide', 'Markdown プレビューを横に表示', 'ctrl+k v', 'cmd+k v'],
+  ['workbench.action.files.newUntitledFile', '新しいファイル', 'ctrl+n', 'cmd+n'],
+  ['workbench.action.openRecent', '最近使ったフォルダーを開く', 'ctrl+r', 'ctrl+r'],
+  ['workbench.action.newWindow', '新しいウィンドウ', 'ctrl+shift+n', 'shift+cmd+n'],
+  ['workbench.action.zoomIn', '画面全体を拡大', 'ctrl++', 'cmd++'],
+  ['workbench.action.zoomOut', '画面全体を縮小', 'ctrl+-', 'cmd+-'],
+  ['workbench.action.openSettings', '設定を開く', 'ctrl+,', 'cmd+,'],
+  ['workbench.action.openGlobalKeybindings', 'キーボードショートカットの設定', 'ctrl+k ctrl+s', 'cmd+k cmd+s'],
+  ['workbench.action.toggleZenMode', 'Zen Mode (集中モード)', 'ctrl+k z', 'cmd+k z'],
 ];
 
 module.exports = rows.map(([id, label, win, mac, linux, note]) => ({
