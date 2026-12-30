@@ -4,6 +4,7 @@ const store = require('../src/store');
 const defaults = require('../src/defaults');
 
 const ids = (state) => store.visible(state, 'win').map((i) => i.id);
+const first = (state, platform = 'win') => store.visible(state, platform)[0];
 const [a, b, c] = defaults.map((d) => d.id);
 
 test('初期の一覧に ID の重複がない', () => {
@@ -20,6 +21,14 @@ test('削除した項目は、戻すと元の位置に入る', () => {
 test('並べ替え', () => {
   assert.deepEqual(ids(store.move(store.empty(), c, a)).slice(0, 3), [c, a, b]);
   assert.equal(ids(store.move(store.empty(), a, null)).at(-1), a);
+});
+
+test('キーの編集は、その OS の表示だけを変える', () => {
+  const edited = store.edit(store.empty(), a, 'win', '新しい名前', 'ctrl+1');
+  assert.equal(first(edited).keys, 'ctrl+1');
+  assert.equal(first(edited, 'mac').keys, defaults[0].keys.mac);
+  assert.equal(first(edited, 'mac').label, '新しい名前');
+  assert.deepEqual(store.edit(edited, a, 'win', defaults[0].label, defaults[0].keys.win).edits, {});
 });
 
 test('保存データが古い・壊れているときも、一覧を表示できる', () => {
