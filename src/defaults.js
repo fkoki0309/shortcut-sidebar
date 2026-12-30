@@ -32,6 +32,11 @@ const rows = [
     { mac: '入力切り替えと重なるときは ⌥Esc' }],
   ['editor.action.insertLineAfter', '下に空行を挿入', 'ctrl+enter', 'cmd+enter'],
   ['editor.action.insertLineBefore', '上に空行を挿入', 'ctrl+shift+enter', 'shift+cmd+enter'],
+  ['workbench.action.gotoSymbol', 'ファイル内の関数・見出しへ移動', 'ctrl+shift+o', 'shift+cmd+o'],
+  ['workbench.action.gotoLine', '指定した行番号へ移動', 'ctrl+g', 'ctrl+g'],
+  ['editor.action.goToReferences', '使われている場所を表示', 'shift+f12', 'shift+f12'],
+  ['editor.action.peekDefinition', '定義をその場で表示', 'alt+f12', 'alt+f12', 'ctrl+shift+f10'],
+  ['workbench.action.splitEditor', 'エディターを分割', 'ctrl+\\', 'cmd+\\'],
 ];
 
 module.exports = rows.map(([id, label, win, mac, linux, note]) => ({
