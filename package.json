@@ -6,6 +6,7 @@
   "publisher": "local",
   "license": "UNLICENSED",
   "private": true,
+  "icon": "media/icon.png",
   "engines": {
     "vscode": "^1.74.0"
   },
