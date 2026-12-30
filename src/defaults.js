@@ -20,6 +20,11 @@ const rows = [
   ['editor.action.rename', '変数名などを一括変更', 'f2', 'f2'],
   ['editor.action.quickFix', 'クイックフィックス', 'ctrl+.', 'cmd+.'],
   ['editor.action.startFindReplaceAction', 'ファイル内で置換', 'ctrl+h', 'alt+cmd+f'],
+  ['workbench.action.closeActiveEditor', 'タブを閉じる', 'ctrl+w', 'cmd+w'],
+  ['workbench.action.reopenClosedEditor', '閉じたタブを開き直す', 'ctrl+shift+t', 'shift+cmd+t'],
+  ['workbench.action.quickOpenPreviousRecentlyUsedEditorInGroup', '最近使ったタブに切り替え', 'ctrl+tab', 'ctrl+tab'],
+  ['workbench.action.navigateBack', '前のカーソル位置に戻る', 'alt+left', 'ctrl+-', 'ctrl+alt+-'],
+  ['workbench.action.navigateForward', '次のカーソル位置に進む', 'alt+right', 'ctrl+shift+-', 'ctrl+shift+-'],
 ];
 
 module.exports = rows.map(([id, label, win, mac, linux, note]) => ({
