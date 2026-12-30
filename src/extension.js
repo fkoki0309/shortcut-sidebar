@@ -49,7 +49,7 @@ class ShortcutView {
 <link rel="stylesheet" href="${uri('view.css')}">
 <title>ショートカット一覧</title>
 </head>
-<body>
+<body data-vscode-context='{"preventDefaultContextMenuItems": true}'>
 <div class="search"><input id="filter" type="text" placeholder="名前やキーで絞り込み" aria-label="名前やキーで絞り込み" spellcheck="false" autocomplete="off"></div>
 <div id="add-slot"></div>
 <ul id="list" aria-label="ショートカット一覧"></ul>
@@ -146,6 +146,7 @@ function activate(context) {
     command('add', () => view.add()),
     command('restore', () => view.restore()),
     command('reset', () => view.reset()),
+    command('item.edit', (c) => c && view.send({ type: 'openEdit', id: c.itemId })),
   );
 }
 

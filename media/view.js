@@ -67,6 +67,7 @@
 
     const li = el('li', { className: 'row', draggable, tabIndex: -1 }, name, keyCaps(item.keys));
     li.dataset.id = item.id;
+    li.dataset.vscodeContext = JSON.stringify({ webviewSection: 'item', itemId: item.id, builtin: item.builtin });
     return li;
   }
 
@@ -375,6 +376,7 @@
       render();
     } else if (data.type === 'deleted') showDeleted(data.id, data.label);
     else if (data.type === 'openAdd') openAdd();
+    else if (data.type === 'openEdit') openEdit(data.id);
   });
 
   vscode.postMessage({ type: 'ready', platform });

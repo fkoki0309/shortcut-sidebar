@@ -53,6 +53,10 @@
         "command": "shortcutSidebar.reset",
         "category": "ショートカット一覧",
         "title": "すべて初期状態に戻す..."
+      },
+      {
+        "command": "shortcutSidebar.item.edit",
+        "title": "編集"
       }
     ],
     "menus": {
@@ -71,6 +75,19 @@
           "command": "shortcutSidebar.reset",
           "when": "view == shortcutSidebar.list",
           "group": "1_manage@2"
+        }
+      ],
+      "webview/context": [
+        {
+          "command": "shortcutSidebar.item.edit",
+          "when": "webviewId == 'shortcutSidebar.list' && webviewSection == 'item'",
+          "group": "1_edit@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "shortcutSidebar.item.edit",
+          "when": "false"
         }
       ]
     }
