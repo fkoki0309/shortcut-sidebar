@@ -49,6 +49,7 @@ class ShortcutView {
 <title>ショートカット一覧</title>
 </head>
 <body>
+<div class="search"><input id="filter" type="text" placeholder="名前やキーで絞り込み" aria-label="名前やキーで絞り込み" spellcheck="false" autocomplete="off"></div>
 <ul id="list" aria-label="ショートカット一覧"></ul>
 <div id="empty" class="empty" hidden></div>
 <script nonce="${nonce}" src="${uri('keys.js')}"></script>

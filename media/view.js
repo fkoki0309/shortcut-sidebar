@@ -1,6 +1,7 @@
 (function () {
   const vscode = acquireVsCodeApi();
   const $ = (id) => document.getElementById(id);
+  const filter = $('filter');
   const list = $('list');
   const empty = $('empty');
 
@@ -25,6 +26,15 @@
     return box;
   }
 
+  // ---- 絞り込み ----
+  const squash = (s) => s.normalize('NFKC').toLowerCase().replace(/[\s+]/g, '');
+  const query = () => squash(filter.value);
+  function matches(item, q) {
+    if (!q) return true;
+    const command = item.builtin ? item.id.split('.').pop() : '';
+    return [item.label, item.keys, Keys.text(item.keys, platform), item.note, command].some((s) => squash(s).includes(q));
+  }
+
   // ---- 一覧 ----
   function row(item) {
     const name = el('span', { className: 'name' }, el('span', { textContent: item.label }));
@@ -36,14 +46,39 @@
   }
 
   function render() {
+    const q = query();
+    const shown = items.filter((i) => matches(i, q));
+
     list.replaceChildren(
-      ...items.map((i) => row(i))
+      ...shown.map((i) => row(i))
     );
-    empty.hidden = items.length > 0;
-    if (!items.length) {
-      empty.replaceChildren(el('p', { textContent: 'ショートカットがありません。上の + から追加できます。' }));
+    empty.hidden = shown.length > 0;
+    if (!shown.length) {
+      if (items.length) {
+        empty.replaceChildren(`「${filter.value.trim()}」に一致するショートカットはありません。`);
+      } else {
+        empty.replaceChildren(el('p', { textContent: 'ショートカットがありません。上の + から追加できます。' }));
+      }
     }
   }
+
+
+  // ---- イベント ----
+  const saveFilter = () => vscode.setState({ filter: filter.value });
+  filter.value = (vscode.getState() || {}).filter || '';
+  filter.addEventListener('input', () => {
+    saveFilter();
+    render();
+  });
+  filter.addEventListener('keydown', (e) => {
+    if (e.isComposing) return;
+    if (e.key === 'Escape' && filter.value) {
+      e.stopPropagation();
+      filter.value = '';
+      saveFilter();
+      render();
+    }
+  });
 
   window.addEventListener('message', ({ data }) => {
     if (data.type === 'items') {
