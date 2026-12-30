@@ -31,6 +31,12 @@ test('キーの編集は、その OS の表示だけを変える', () => {
   assert.deepEqual(store.edit(edited, a, 'win', defaults[0].label, defaults[0].keys.win).edits, {});
 });
 
+test('追加した項目は一番上に入り、保存して読み直しても残る', () => {
+  const added = store.add(store.empty(), 'custom:1', 'win', 'テスト', 'ctrl+9');
+  const loaded = store.normalize(JSON.parse(JSON.stringify(added)));
+  assert.equal(ids(loaded)[0], 'custom:1');
+});
+
 test('保存データが古い・壊れているときも、一覧を表示できる', () => {
   assert.deepEqual(ids(store.normalize(undefined)), ids(store.empty()));
   const loaded = store.normalize({ order: ['なくなった項目', b], hidden: ['なくなった項目'] });
