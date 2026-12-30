@@ -11,6 +11,7 @@
 
   let items = [];
   let activeId = null;
+  let dragId = null;
 
   function el(tag, props = {}, ...children) {
     const node = Object.assign(document.createElement(tag), props);
@@ -50,7 +51,7 @@
   }
 
   // ---- 一覧 ----
-  function row(item) {
+  function row(item, draggable) {
     const deleteButton = el('button', { type: 'button', title: '一覧から削除', onclick: () => remove(item.id) }, icon(TRASH));
     for (const b of [deleteButton]) {
       b.tabIndex = -1;
@@ -60,7 +61,7 @@
     if (item.note) name.append(el('span', { className: 'note', textContent: item.note }));
     name.append(el('span', { className: 'actions' }, deleteButton));
 
-    const li = el('li', { className: 'row', tabIndex: -1 }, name, keyCaps(item.keys));
+    const li = el('li', { className: 'row', draggable, tabIndex: -1 }, name, keyCaps(item.keys));
     li.dataset.id = item.id;
     return li;
   }
@@ -71,7 +72,7 @@
     const shown = items.filter((i) => matches(i, q));
 
     list.replaceChildren(
-      ...shown.map((i) => row(i))
+      ...shown.map((i) => row(i, !q))
     );
     if (!shown.some((i) => i.id === activeId)) activeId = null;
     const active = rowOf(activeId) || list.querySelector('.row');
@@ -184,6 +185,43 @@
     }
     e.preventDefault();
     e.stopPropagation();
+  });
+
+  const clearMark = () => list.querySelectorAll('.before, .after').forEach((r) => r.classList.remove('before', 'after'));
+  list.addEventListener('dragstart', (e) => {
+    const r = e.target.closest && e.target.closest('.row');
+    if (!r) return;
+    dragId = r.dataset.id;
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', '');
+    r.classList.add('dragging');
+  });
+  list.addEventListener('dragover', (e) => {
+    const r = e.target.closest('.row');
+    if (!dragId || !r) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    clearMark();
+    const box = r.getBoundingClientRect();
+    r.classList.add(e.clientY < box.top + box.height / 2 ? 'before' : 'after');
+  });
+  list.addEventListener('drop', (e) => {
+    const r = list.querySelector('.before, .after');
+    if (!dragId || !r) return;
+    e.preventDefault();
+    let beforeId = r.dataset.id;
+    if (r.classList.contains('after')) {
+      const pos = items.findIndex((i) => i.id === beforeId);
+      beforeId = items[pos + 1] ? items[pos + 1].id : null;
+    }
+    const id = dragId;
+    dragId = null;
+    moveTo(id, beforeId);
+  });
+  list.addEventListener('dragend', () => {
+    dragId = null;
+    clearMark();
+    list.querySelectorAll('.dragging').forEach((r) => r.classList.remove('dragging'));
   });
 
   window.addEventListener('message', ({ data }) => {
