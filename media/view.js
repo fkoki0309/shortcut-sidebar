@@ -126,12 +126,56 @@
     const name = el('input', { type: 'text', value: item ? item.label : '', placeholder: '例: 行を削除', spellcheck: false });
     const keys = el('input', { type: 'text', value: item ? Keys.text(item.keys, platform) : '', spellcheck: false, autocomplete: 'off' });
     keys.placeholder = platform === 'mac' ? '例: cmd+shift+k' : '例: Ctrl+Shift+K';
+    const record = el('button', { type: 'button', className: 'secondary', textContent: '押して入力' });
     const error = el('p', { className: 'error', hidden: true });
     error.setAttribute('role', 'alert');
 
+    let recording = false;
+    let strokes = [];
+    let timer;
+    const stop = () => {
+      clearTimeout(timer);
+      recording = false;
+      record.textContent = '押して入力';
+      keys.classList.remove('recording');
+      keys.readOnly = false;
+    };
+    const start = () => {
+      recording = true;
+      strokes = [];
+      record.textContent = '中止';
+      keys.classList.add('recording');
+      keys.readOnly = true;
+      keys.dataset.before = keys.value;
+      keys.value = 'キーを押してください';
+      keys.focus();
+    };
+    const cancelRecording = () => {
+      if (!strokes.length) keys.value = keys.dataset.before;
+      stop();
+    };
+    record.onmousedown = (e) => e.preventDefault(); // 入力欄のフォーカスを保つ
+    record.onclick = () => (recording ? cancelRecording() : start());
+    keys.onblur = () => recording && cancelRecording();
+    keys.addEventListener('keydown', (e) => {
+      if (!recording) return;
+      // VS Code 側のショートカットが動かないように、ここで止める
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.repeat) return;
+      const stroke = Keys.fromEvent(e);
+      if (!stroke) return;
+      strokes.push(stroke);
+      keys.value = Keys.text(strokes.join(' '), platform);
+      clearTimeout(timer);
+      // Ctrl+K Ctrl+S のような 2 段階のキーのため、少しだけ次を待つ
+      if (strokes.length === 2) stop();
+      else timer = setTimeout(stop, 1200);
+    });
+
     const f = el('form', { className: 'form' },
       el('label', {}, '名前', name),
-      el('label', {}, 'キー', keys),
+      el('label', {}, 'キー', el('span', { className: 'with-button' }, keys, record)),
       error,
       el('p', { className: 'hint', textContent: 'この一覧の表示だけが変わります。VS Code のキー割り当ては変わりません。' }),
       el('div', { className: 'buttons' },
@@ -139,6 +183,7 @@
         el('button', { type: 'button', className: 'secondary', textContent: 'キャンセル', onclick: close }))
     );
     function close() {
+      stop();
       if (item) {
         editingId = null;
         activeId = item.id;
@@ -155,6 +200,7 @@
     });
     f.onsubmit = (e) => {
       e.preventDefault();
+      if (recording) stop();
       const label = name.value.trim();
       const value = Keys.normalize(keys.value);
       const missing = !label ? name : !value ? keys : null;
