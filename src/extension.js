@@ -110,6 +110,19 @@ class ShortcutView {
     await vscode.commands.executeCommand(`${VIEW_ID}.focus`);
     this.send({ type: 'openAdd' });
   }
+
+  async restore() {
+    const removed = store.removed(this.state, this.platform);
+    if (!removed.length) {
+      vscode.window.showInformationMessage('削除した項目はありません。');
+      return;
+    }
+    const picked = await vscode.window.showQuickPick(
+      removed.map((i) => ({ label: i.label, description: i.keys, id: i.id })),
+      { canPickMany: true, title: '削除した項目を戻す', placeHolder: '戻す項目を選んでください' }
+    );
+    if (picked && picked.length) await this.update(store.restore(this.state, picked.map((p) => p.id)));
+  }
 }
 
 function activate(context) {
@@ -118,6 +131,7 @@ function activate(context) {
   context.subscriptions.push(
     vscode.window.registerWebviewViewProvider(VIEW_ID, view),
     command('add', () => view.add()),
+    command('restore', () => view.restore()),
   );
 }
 

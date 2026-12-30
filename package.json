@@ -43,6 +43,11 @@
         "category": "ショートカット一覧",
         "title": "ショートカットを追加",
         "icon": "$(add)"
+      },
+      {
+        "command": "shortcutSidebar.restore",
+        "category": "ショートカット一覧",
+        "title": "削除した項目を戻す..."
       }
     ],
     "menus": {
@@ -51,6 +56,11 @@
           "command": "shortcutSidebar.add",
           "when": "view == shortcutSidebar.list",
           "group": "navigation@1"
+        },
+        {
+          "command": "shortcutSidebar.restore",
+          "when": "view == shortcutSidebar.list",
+          "group": "1_manage@1"
         }
       ]
     }
