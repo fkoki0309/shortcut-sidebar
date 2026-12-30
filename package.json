@@ -11,5 +11,8 @@
   },
   "categories": [
     "Other"
-  ]
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
 }
