@@ -1,0 +1,31 @@
+// 一覧の状態を扱う純粋関数。引数の state は書き換えず、新しい state を返す。
+//   order  : 全項目の並び順(削除済みも含む。戻したときに元の位置へ入る)
+//   hidden : 一覧から削除した項目
+//   edits  : 初期項目への変更 { id: { label, keys: { win|mac|linux } } }
+//   custom : 追加した項目     { id: { label, keys: { win|mac|linux } } }
+const defaults = require('./defaults');
+const defaultById = new Map(defaults.map((d) => [d.id, d]));
+
+const empty = () => ({ order: defaults.map((d) => d.id), hidden: [], edits: {}, custom: {} });
+
+function toItem(state, id, platform) {
+  const base = defaultById.get(id);
+  if (!base) {
+    const c = state.custom[id];
+    return { id, builtin: false, label: c.label, keys: c.keys[platform] ?? Object.values(c.keys)[0] ?? '', note: '' };
+  }
+  const e = state.edits[id] || {};
+  const editedKeys = e.keys && e.keys[platform];
+  return {
+    id,
+    builtin: true,
+    label: e.label ?? base.label,
+    keys: editedKeys ?? base.keys[platform],
+    note: editedKeys === undefined ? base.note[platform] || '' : '',
+  };
+}
+
+const visible = (state, platform) =>
+  state.order.filter((id) => !state.hidden.includes(id)).map((id) => toItem(state, id, platform));
+
+module.exports = { empty, visible };
