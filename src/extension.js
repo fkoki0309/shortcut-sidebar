@@ -53,6 +53,7 @@ class ShortcutView {
 <div class="search"><input id="filter" type="text" placeholder="名前やキーで絞り込み" aria-label="名前やキーで絞り込み" spellcheck="false" autocomplete="off"></div>
 <ul id="list" aria-label="ショートカット一覧"></ul>
 <div id="empty" class="empty" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
 <script nonce="${nonce}" src="${uri('keys.js')}"></script>
 <script nonce="${nonce}" src="${uri('view.js')}"></script>
 </body>
@@ -82,6 +83,9 @@ class ShortcutView {
       case 'delete':
         await this.delete(m.id);
         break;
+      case 'undoDelete':
+        await this.update(store.restore(this.state, [m.id]));
+        break;
     }
   }
 
@@ -89,6 +93,7 @@ class ShortcutView {
     const item = store.visible(this.state, this.platform).find((i) => i.id === id);
     if (!item) return;
     await this.update(store.remove(this.state, id));
+    this.send({ type: 'deleted', id, label: item.label });
   }
 }
 

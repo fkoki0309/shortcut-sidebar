@@ -4,6 +4,7 @@
   const filter = $('filter');
   const list = $('list');
   const empty = $('empty');
+  const toast = $('toast');
 
   const agent = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
   const platform = /mac/i.test(agent) ? 'mac' : /win/i.test(agent) ? 'win' : 'linux';
@@ -104,6 +105,20 @@
     vscode.postMessage({ type: 'delete', id });
   }
 
+  // ---- 削除の取り消し ----
+  let toastTimer;
+  function showDeleted(id, label) {
+    clearTimeout(toastTimer);
+    const undo = el('button', { type: 'button', textContent: '元に戻す' });
+    undo.onclick = () => {
+      toast.hidden = true;
+      activeId = id;
+      vscode.postMessage({ type: 'undoDelete', id });
+    };
+    toast.replaceChildren(el('span', { textContent: `「${label}」を削除しました` }), undo);
+    toast.hidden = false;
+    toastTimer = setTimeout(() => (toast.hidden = true), 8000);
+  }
 
   // ---- イベント ----
   const saveFilter = () => vscode.setState({ filter: filter.value });
@@ -156,7 +171,7 @@
     if (data.type === 'items') {
       items = data.items;
       render();
-    }
+    } else if (data.type === 'deleted') showDeleted(data.id, data.label);
   });
 
   vscode.postMessage({ type: 'ready', platform });
