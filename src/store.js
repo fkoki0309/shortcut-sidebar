@@ -8,6 +8,21 @@ const defaultById = new Map(defaults.map((d) => [d.id, d]));
 
 const empty = () => ({ order: defaults.map((d) => d.id), hidden: [], edits: {}, custom: {} });
 
+function normalize(raw) {
+  const s = raw && typeof raw === 'object' ? raw : {};
+  const custom = { ...(s.custom || {}) };
+  const known = (id) => defaultById.has(id) || Object.hasOwn(custom, id);
+  const order = [...new Set(Array.isArray(s.order) ? s.order : [])].filter(known);
+  const seen = new Set(order);
+  for (const id of [...defaultById.keys(), ...Object.keys(custom)]) if (!seen.has(id)) order.push(id);
+  return {
+    order,
+    hidden: (Array.isArray(s.hidden) ? s.hidden : []).filter(known),
+    edits: { ...(s.edits || {}) },
+    custom,
+  };
+}
+
 function toItem(state, id, platform) {
   const base = defaultById.get(id);
   if (!base) {
@@ -28,4 +43,4 @@ function toItem(state, id, platform) {
 const visible = (state, platform) =>
   state.order.filter((id) => !state.hidden.includes(id)).map((id) => toItem(state, id, platform));
 
-module.exports = { empty, visible };
+module.exports = { empty, normalize, visible };
