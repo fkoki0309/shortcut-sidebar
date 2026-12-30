@@ -37,6 +37,9 @@ const rows = [
   ['editor.action.goToReferences', '使われている場所を表示', 'shift+f12', 'shift+f12'],
   ['editor.action.peekDefinition', '定義をその場で表示', 'alt+f12', 'alt+f12', 'ctrl+shift+f10'],
   ['workbench.action.splitEditor', 'エディターを分割', 'ctrl+\\', 'cmd+\\'],
+  ['workbench.view.explorer', 'エクスプローラーを表示', 'ctrl+shift+e', 'shift+cmd+e'],
+  ['workbench.view.scm', 'ソース管理 (Git) を表示', 'ctrl+shift+g', 'ctrl+shift+g'],
+  ['workbench.view.extensions', '拡張機能を表示', 'ctrl+shift+x', 'shift+cmd+x'],
 ];
 
 module.exports = rows.map(([id, label, win, mac, linux, note]) => ({
