@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const Keys = require('../media/keys');
+const defaults = require('../src/defaults');
 
 test('手入力のいろいろな書き方を同じ形式にそろえる', () => {
   const cases = [
@@ -23,6 +24,15 @@ test('OS に合わせて表示する', () => {
   assert.equal(Keys.text('shift+cmd+p', 'mac'), '⇧⌘P');
   assert.equal(Keys.text('ctrl+k ctrl+s', 'win'), 'Ctrl+K Ctrl+S');
   assert.deepEqual(Keys.caps('ctrl++', 'win'), [['Ctrl', '+']]);
+});
+
+test('初期の一覧は、表示した文字を読み直しても同じ表示になる', () => {
+  for (const d of defaults) {
+    for (const platform of ['win', 'mac', 'linux']) {
+      const shown = Keys.text(d.keys[platform], platform);
+      assert.equal(Keys.text(Keys.normalize(shown), platform), shown, d.id);
+    }
+  }
 });
 
 test('押したキーを読み取る', () => {
