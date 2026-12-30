@@ -48,6 +48,10 @@ class ShortcutView {
 <title>ショートカット一覧</title>
 </head>
 <body>
+<ul id="list" aria-label="ショートカット一覧"></ul>
+<div id="empty" class="empty" hidden></div>
+<script nonce="${nonce}" src="${uri('keys.js')}"></script>
+<script nonce="${nonce}" src="${uri('view.js')}"></script>
 </body>
 </html>`;
   }
