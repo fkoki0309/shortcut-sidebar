@@ -143,7 +143,7 @@ function activate(context) {
   const view = new ShortcutView(context);
   const command = (id, fn) => vscode.commands.registerCommand(`shortcutSidebar.${id}`, fn);
   context.subscriptions.push(
-    vscode.window.registerWebviewViewProvider(VIEW_ID, view),
+    vscode.window.registerWebviewViewProvider(VIEW_ID, view, { webviewOptions: { retainContextWhenHidden: true } }),
     command('add', () => view.add()),
     command('restore', () => view.restore()),
     command('reset', () => view.reset()),
