@@ -43,4 +43,12 @@ function toItem(state, id, platform) {
 const visible = (state, platform) =>
   state.order.filter((id) => !state.hidden.includes(id)).map((id) => toItem(state, id, platform));
 
-module.exports = { empty, normalize, visible };
+const removed = (state, platform) =>
+  state.order.filter((id) => state.hidden.includes(id)).map((id) => toItem(state, id, platform));
+
+const remove = (state, id) =>
+  state.order.includes(id) && !state.hidden.includes(id) ? { ...state, hidden: [...state.hidden, id] } : state;
+
+const restore = (state, ids) => ({ ...state, hidden: state.hidden.filter((h) => !ids.includes(h)) });
+
+module.exports = { empty, normalize, visible, removed, remove, restore };
