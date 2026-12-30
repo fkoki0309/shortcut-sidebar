@@ -148,6 +148,8 @@ function activate(context) {
     command('reset', () => view.reset()),
     command('item.edit', (c) => c && view.send({ type: 'openEdit', id: c.itemId })),
     command('item.top', (c) => c && view.update(store.move(view.state, c.itemId, view.state.order[0]))),
+    command('item.keybinding', (c) =>
+      c && vscode.commands.executeCommand('workbench.action.openGlobalKeybindings', `@command:${c.itemId}`))
   );
 }
 

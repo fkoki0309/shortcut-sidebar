@@ -61,6 +61,10 @@
       {
         "command": "shortcutSidebar.item.top",
         "title": "一番上へ移動"
+      },
+      {
+        "command": "shortcutSidebar.item.keybinding",
+        "title": "実際のキー割り当てを変更..."
       }
     ],
     "menus": {
@@ -91,6 +95,11 @@
           "command": "shortcutSidebar.item.top",
           "when": "webviewId == 'shortcutSidebar.list' && webviewSection == 'item'",
           "group": "1_edit@2"
+        },
+        {
+          "command": "shortcutSidebar.item.keybinding",
+          "when": "webviewId == 'shortcutSidebar.list' && webviewSection == 'item' && builtin",
+          "group": "2_key@1"
         }
       ],
       "commandPalette": [
@@ -100,6 +109,10 @@
         },
         {
           "command": "shortcutSidebar.item.top",
+          "when": "false"
+        },
+        {
+          "command": "shortcutSidebar.item.keybinding",
           "when": "false"
         }
       ]
