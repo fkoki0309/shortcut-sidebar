@@ -18,6 +18,12 @@
   ],
   "main": "./src/extension.js",
   "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
   "scripts": {
     "test": "node --test test/*.test.js"
   },
