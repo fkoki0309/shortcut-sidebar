@@ -17,6 +17,11 @@ test('削除した項目は、戻すと元の位置に入る', () => {
   assert.deepEqual(ids(store.restore(removed, [b])), ids(store.empty()));
 });
 
+test('並べ替え', () => {
+  assert.deepEqual(ids(store.move(store.empty(), c, a)).slice(0, 3), [c, a, b]);
+  assert.equal(ids(store.move(store.empty(), a, null)).at(-1), a);
+});
+
 test('保存データが古い・壊れているときも、一覧を表示できる', () => {
   assert.deepEqual(ids(store.normalize(undefined)), ids(store.empty()));
   const loaded = store.normalize({ order: ['なくなった項目', b], hidden: ['なくなった項目'] });
