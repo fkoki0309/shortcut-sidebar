@@ -67,7 +67,20 @@
   const text = (keys, platform) =>
     caps(keys, platform).map((c) => c.join(platform === 'mac' ? '' : '+')).join(' ');
 
-  const api = { normalize, caps, text };
+  /** 押されたキーを保存形式にする。修飾キーだけなら空文字。 */
+  function fromEvent(e) {
+    if (['Control', 'Shift', 'Alt', 'Meta', 'AltGraph', 'CapsLock'].includes(e.key)) return '';
+    let key;
+    // 日本語入力中や Option 併用時は e.key が変わるので、英数字は物理キーで判断する
+    const m = /^(?:Key|Digit)(.)$/.exec(e.code);
+    if (m) key = m[1].toLowerCase();
+    else if (e.code === 'Space') key = 'space';
+    else if (['Process', 'Unidentified', 'Dead'].includes(e.key)) return '';
+    else key = ALIASES[e.key.toLowerCase()] || e.key.toLowerCase();
+    return [e.ctrlKey && 'ctrl', e.shiftKey && 'shift', e.altKey && 'alt', e.metaKey && 'cmd', key].filter(Boolean).join('+');
+  }
+
+  const api = { normalize, caps, text, fromEvent };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.Keys = api;
 })(globalThis);
