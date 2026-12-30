@@ -25,6 +25,13 @@ const rows = [
   ['workbench.action.quickOpenPreviousRecentlyUsedEditorInGroup', '最近使ったタブに切り替え', 'ctrl+tab', 'ctrl+tab'],
   ['workbench.action.navigateBack', '前のカーソル位置に戻る', 'alt+left', 'ctrl+-', 'ctrl+alt+-'],
   ['workbench.action.navigateForward', '次のカーソル位置に進む', 'alt+right', 'ctrl+shift+-', 'ctrl+shift+-'],
+  ['editor.action.selectHighlights', '同じ単語をすべて選択', 'ctrl+shift+l', 'shift+cmd+l'],
+  ['editor.action.insertCursorBelow', '下にカーソルを追加', 'ctrl+alt+down', 'alt+cmd+down', 'ctrl+shift+down'],
+  ['editor.action.insertCursorAbove', '上にカーソルを追加', 'ctrl+alt+up', 'alt+cmd+up', 'ctrl+shift+up'],
+  ['editor.action.triggerSuggest', '入力候補を表示', 'ctrl+space', 'ctrl+space', undefined,
+    { mac: '入力切り替えと重なるときは ⌥Esc' }],
+  ['editor.action.insertLineAfter', '下に空行を挿入', 'ctrl+enter', 'cmd+enter'],
+  ['editor.action.insertLineBefore', '上に空行を挿入', 'ctrl+shift+enter', 'shift+cmd+enter'],
 ];
 
 module.exports = rows.map(([id, label, win, mac, linux, note]) => ({
