@@ -5,6 +5,10 @@
   "version": "1.0.2",
   "publisher": "local",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fkoki0309/shortcut-sidebar.git"
+  },
   "private": true,
   "icon": "media/icon.png",
   "engines": {
