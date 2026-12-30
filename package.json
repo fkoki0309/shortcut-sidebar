@@ -48,6 +48,11 @@
         "command": "shortcutSidebar.restore",
         "category": "ショートカット一覧",
         "title": "削除した項目を戻す..."
+      },
+      {
+        "command": "shortcutSidebar.reset",
+        "category": "ショートカット一覧",
+        "title": "すべて初期状態に戻す..."
       }
     ],
     "menus": {
@@ -61,6 +66,11 @@
           "command": "shortcutSidebar.restore",
           "when": "view == shortcutSidebar.list",
           "group": "1_manage@1"
+        },
+        {
+          "command": "shortcutSidebar.reset",
+          "when": "view == shortcutSidebar.list",
+          "group": "1_manage@2"
         }
       ]
     }

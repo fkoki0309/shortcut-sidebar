@@ -96,6 +96,9 @@ class ShortcutView {
       case 'add':
         await this.update(store.add(this.state, `custom:${crypto.randomUUID()}`, this.platform, m.label, m.keys));
         break;
+      case 'reset':
+        await this.reset();
+        break;
     }
   }
 
@@ -123,6 +126,16 @@ class ShortcutView {
     );
     if (picked && picked.length) await this.update(store.restore(this.state, picked.map((p) => p.id)));
   }
+
+  async reset() {
+    const yes = '初期状態に戻す';
+    const answer = await vscode.window.showWarningMessage(
+      'ショートカット一覧を初期状態に戻しますか?',
+      { modal: true, detail: '追加した項目、編集した内容、並び順、削除の状態がすべて失われます。' },
+      yes
+    );
+    if (answer === yes) await this.update(store.empty());
+  }
 }
 
 function activate(context) {
@@ -132,6 +145,7 @@ function activate(context) {
     vscode.window.registerWebviewViewProvider(VIEW_ID, view),
     command('add', () => view.add()),
     command('restore', () => view.restore()),
+    command('reset', () => view.reset()),
   );
 }
 
