@@ -109,6 +109,20 @@ kbd {
 .error { color: var(--vscode-errorForeground); font-size: 0.9em; }
 .buttons { display: flex; gap: 6px; }
 
+button { font: inherit; }
+.primary, .secondary {
+  height: 26px;
+  padding: 0 12px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.primary { color: var(--vscode-button-foreground); background: var(--vscode-button-background); }
+.primary:hover { background: var(--vscode-button-hoverBackground); }
+.secondary { color: var(--vscode-button-secondaryForeground); background: var(--vscode-button-secondaryBackground); }
+.secondary:hover { background: var(--vscode-button-secondaryHoverBackground); }
+button:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 1px; }
+
 .empty { padding: 12px; color: var(--vscode-descriptionForeground); }
 .empty p { margin: 0 0 10px; }
 
