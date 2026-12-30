@@ -86,6 +86,9 @@ class ShortcutView {
       case 'undoDelete':
         await this.update(store.restore(this.state, [m.id]));
         break;
+      case 'move':
+        await this.update(store.move(this.state, m.id, m.beforeId));
+        break;
     }
   }
 

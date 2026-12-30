@@ -105,6 +105,17 @@
     vscode.postMessage({ type: 'delete', id });
   }
 
+  function moveTo(id, beforeId) {
+    // 返事を待たずに並べ替えて、動きを滑らかに見せる
+    const item = items.find((i) => i.id === id);
+    if (!item || id === beforeId) return;
+    items = items.filter((i) => i.id !== id);
+    const at = beforeId === null ? items.length : items.findIndex((i) => i.id === beforeId);
+    items.splice(at, 0, item);
+    render();
+    vscode.postMessage({ type: 'move', id, beforeId });
+  }
+
   // ---- 削除の取り消し ----
   let toastTimer;
   function showDeleted(id, label) {
@@ -154,7 +165,15 @@
     const rows = [...list.querySelectorAll('.row')];
     const at = rows.indexOf(r);
     const id = r.dataset.id;
-    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+      if (!query()) {
+        const pos = items.findIndex((i) => i.id === id);
+        if (e.key === 'ArrowUp' && pos > 0) moveTo(id, items[pos - 1].id);
+        if (e.key === 'ArrowDown' && pos < items.length - 1) moveTo(id, items[pos + 2] ? items[pos + 2].id : null);
+        const moved = rowOf(id);
+        if (moved) moved.scrollIntoView({ block: 'nearest' });
+      }
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       const to = rows[at + (e.key === 'ArrowUp' ? -1 : 1)];
       if (to) to.focus();
       else if (e.key === 'ArrowUp') filter.focus();
