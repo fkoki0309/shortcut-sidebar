@@ -95,3 +95,30 @@ kbd {
 .empty { padding: 12px; color: var(--vscode-descriptionForeground); }
 .empty p { margin: 0 0 10px; }
 
+/* 削除直後の「元に戻す」 */
+.toast {
+  position: fixed;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  color: var(--vscode-notifications-foreground);
+  background: var(--vscode-notifications-background);
+  border: 1px solid var(--vscode-notifications-border, var(--vscode-widget-border, transparent));
+  border-radius: 4px;
+  box-shadow: 0 2px 8px var(--vscode-widget-shadow);
+}
+.toast button {
+  flex: none;
+  padding: 0;
+  color: var(--vscode-textLink-foreground);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.toast button:hover { text-decoration: underline; }
