@@ -144,6 +144,8 @@ function activate(context) {
   const command = (id, fn) => vscode.commands.registerCommand(`shortcutSidebar.${id}`, fn);
   context.subscriptions.push(
     vscode.window.registerWebviewViewProvider(VIEW_ID, view, { webviewOptions: { retainContextWhenHidden: true } }),
+    // 別のウィンドウでの変更は通知されないので、戻ってきたときに描き直す
+    vscode.window.onDidChangeWindowState((w) => w.focused && view.render()),
     command('add', () => view.add()),
     command('restore', () => view.restore()),
     command('reset', () => view.reset()),
