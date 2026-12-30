@@ -91,7 +91,10 @@
       if (items.length) {
         empty.replaceChildren(`「${filter.value.trim()}」に一致するショートカットはありません。`);
       } else {
-        empty.replaceChildren(el('p', { textContent: 'ショートカットがありません。上の + から追加できます。' }));
+        empty.replaceChildren(
+          el('p', { textContent: 'ショートカットがありません。上の + から追加できます。' }),
+          el('button', { type: 'button', className: 'primary', textContent: '初期状態に戻す', onclick: () => vscode.postMessage({ type: 'reset' }) })
+        );
       }
     }
   }
