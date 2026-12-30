@@ -1,18 +1,38 @@
 const vscode = require('vscode');
 const crypto = require('crypto');
+const store = require('./store');
 
 const VIEW_ID = 'shortcutSidebar.list';
+const STATE_KEY = 'state';
 
 class ShortcutView {
   constructor(context) {
     this.context = context;
     this.view = undefined;
+    this.ready = false;
+    this.platform = { darwin: 'mac', win32: 'win' }[process.platform] || 'linux';
+  }
+
+  get state() {
+    return store.normalize(this.context.globalState.get(STATE_KEY));
+  }
+
+  async update(next) {
+    await this.context.globalState.update(STATE_KEY, next);
+    this.render();
   }
 
   resolveWebviewView(view) {
     this.view = view;
+    this.ready = false;
     const media = vscode.Uri.joinPath(this.context.extensionUri, 'media');
     view.webview.options = { enableScripts: true, localResourceRoots: [media] };
+    view.webview.onDidReceiveMessage((m) => this.onMessage(m));
+    view.onDidChangeVisibility(() => view.visible && this.render());
+    view.onDidDispose(() => {
+      this.view = undefined;
+      this.ready = false;
+    });
     view.webview.html = this.html(view.webview, media);
   }
 
@@ -30,6 +50,23 @@ class ShortcutView {
 <body>
 </body>
 </html>`;
+  }
+
+  render() {
+    if (this.ready) {
+      this.view.webview.postMessage({ type: 'items', items: store.visible(this.state, this.platform) });
+    }
+  }
+
+
+  async onMessage(m) {
+    switch (m.type) {
+      case 'ready':
+        this.platform = m.platform;
+        this.ready = true;
+        this.render();
+        break;
+    }
   }
 }
 
