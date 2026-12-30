@@ -51,4 +51,13 @@ const remove = (state, id) =>
 
 const restore = (state, ids) => ({ ...state, hidden: state.hidden.filter((h) => !ids.includes(h)) });
 
-module.exports = { empty, normalize, visible, removed, remove, restore };
+/** id を beforeId の直前へ移す。beforeId が null なら末尾へ。 */
+function move(state, id, beforeId) {
+  if (id === beforeId || !state.order.includes(id)) return state;
+  const order = state.order.filter((x) => x !== id);
+  const at = beforeId === null ? -1 : order.indexOf(beforeId);
+  order.splice(at < 0 ? order.length : at, 0, id);
+  return { ...state, order };
+}
+
+module.exports = { empty, normalize, visible, removed, remove, restore, move };
