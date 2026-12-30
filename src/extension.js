@@ -72,7 +72,16 @@ class ShortcutView {
         this.ready = true;
         this.render();
         break;
+      case 'delete':
+        await this.delete(m.id);
+        break;
     }
+  }
+
+  async delete(id) {
+    const item = store.visible(this.state, this.platform).find((i) => i.id === id);
+    if (!item) return;
+    await this.update(store.remove(this.state, id));
   }
 }
 

@@ -17,6 +17,18 @@
     return node;
   }
 
+  function icon(path) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', '0 0 16 16');
+    svg.setAttribute('aria-hidden', 'true');
+    const p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', path);
+    svg.append(p);
+    return svg;
+  }
+  const TRASH = 'M2.5 4h11M6 4V2.5h4V4M4 4l.6 9.5h6.8L12 4M6.6 6.5v4.5M9.4 6.5v4.5';
+
   function keyCaps(keys) {
     const box = el('span', { className: 'keys' });
     box.setAttribute('role', 'img');
@@ -38,8 +50,14 @@
 
   // ---- 一覧 ----
   function row(item) {
+    const deleteButton = el('button', { type: 'button', title: '一覧から削除', onclick: () => remove(item.id) }, icon(TRASH));
+    for (const b of [deleteButton]) {
+      b.tabIndex = -1;
+      b.setAttribute('aria-label', `${item.label}: ${b.title}`);
+    }
     const name = el('span', { className: 'name' }, el('span', { textContent: item.label }));
     if (item.note) name.append(el('span', { className: 'note', textContent: item.note }));
+    name.append(el('span', { className: 'actions' }, deleteButton));
 
     const li = el('li', { className: 'row', tabIndex: -1 }, name, keyCaps(item.keys));
     li.dataset.id = item.id;
@@ -79,6 +97,13 @@
     activeId = r.dataset.id;
   }
 
+  function remove(id) {
+    const r = rowOf(id);
+    const next = r && (r.nextElementSibling || r.previousElementSibling);
+    if (next && next.dataset.id) activeId = next.dataset.id;
+    vscode.postMessage({ type: 'delete', id });
+  }
+
 
   // ---- イベント ----
   const saveFilter = () => vscode.setState({ filter: filter.value });
@@ -113,10 +138,13 @@
     if (!r.classList.contains('row')) return;
     const rows = [...list.querySelectorAll('.row')];
     const at = rows.indexOf(r);
+    const id = r.dataset.id;
     if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
       const to = rows[at + (e.key === 'ArrowUp' ? -1 : 1)];
       if (to) to.focus();
       else if (e.key === 'ArrowUp') filter.focus();
+    } else if (e.key === 'Delete' || (platform === 'mac' && e.key === 'Backspace')) {
+      remove(id);
     } else {
       return;
     }
