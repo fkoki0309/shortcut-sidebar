@@ -46,6 +46,18 @@ const rows = [
   ['workbench.action.debug.stepOver', 'ステップオーバー', 'f10', 'f10'],
   ['workbench.action.debug.stepInto', 'ステップイン', 'f11', 'f11'],
   ['workbench.action.debug.stop', 'デバッグを停止', 'shift+f5', 'shift+f5'],
+  ['workbench.action.togglePanel', '下のパネルの表示 / 非表示', 'ctrl+j', 'cmd+j'],
+  ['editor.action.indentLines', 'インデントを増やす', 'ctrl+]', 'cmd+]'],
+  ['editor.action.outdentLines', 'インデントを減らす', 'ctrl+[', 'cmd+['],
+  ['editor.action.smartSelect.expand', '選択範囲を広げる', 'shift+alt+right', 'ctrl+shift+cmd+right'],
+  ['expandLineSelection', '行を選択', 'ctrl+l', 'cmd+l'],
+  ['cursorUndo', 'カーソル操作を元に戻す', 'ctrl+u', 'cmd+u'],
+  ['editor.action.blockComment', 'ブロックコメントの切り替え', 'shift+alt+a', 'shift+alt+a', 'ctrl+shift+a'],
+  ['editor.action.jumpToBracket', '対応するかっこへ移動', 'ctrl+shift+\\', 'shift+cmd+\\'],
+  ['editor.fold', 'コードを折りたたむ', 'ctrl+shift+[', 'alt+cmd+['],
+  ['editor.unfold', '折りたたみを開く', 'ctrl+shift+]', 'alt+cmd+]'],
+  ['workbench.action.showAllSymbols', '全ファイルから関数などを検索', 'ctrl+t', 'cmd+t'],
+  ['editor.action.toggleWordWrap', '行の折り返しの切り替え', 'alt+z', 'alt+z'],
 ];
 
 module.exports = rows.map(([id, label, win, mac, linux, note]) => ({
