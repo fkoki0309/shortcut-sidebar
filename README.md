@@ -40,3 +40,10 @@ Visual Studio Code (VS Code) の左のアクティビティバーに「ショー
 | 動かす | このフォルダーを VS Code で開いて F5 |
 | テスト | `npm test` |
 | `.vsix` を作る | `npm run package` |
+
+| ファイル | 役割 |
+| --- | --- |
+| `src/defaults.js` | 初期の一覧(名前、キー、並び順) |
+| `src/store.js` | 削除・並べ替え・編集などの処理 |
+| `src/extension.js` | VS Code とのやり取り |
+| `media/` | 画面の表示、キー表記の読み取り、アイコン |
