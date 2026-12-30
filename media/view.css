@@ -25,3 +25,20 @@ ul { list-style: none; margin: 0; padding: 0; }
 
 .name { position: relative; flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .note { display: block; color: var(--vscode-descriptionForeground); font-size: 0.85em; }
+.keys { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.stroke { display: flex; gap: 2px; }
+kbd {
+  min-width: 20px;
+  padding: 1px 5px;
+  color: var(--vscode-keybindingLabel-foreground);
+  background: var(--vscode-keybindingLabel-background);
+  border: 1px solid var(--vscode-keybindingLabel-border);
+  border-bottom-color: var(--vscode-keybindingLabel-bottomBorder);
+  border-radius: 3px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+  white-space: nowrap;
+}
+
