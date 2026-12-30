@@ -4,7 +4,7 @@
   "description": "Visual Studio Code のショートカットを、よく使う順にサイドバーへ表示します。削除・編集・追加・並べ替えができます。",
   "version": "1.0.1",
   "publisher": "local",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true,
   "icon": "media/icon.png",
   "engines": {
