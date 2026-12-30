@@ -60,4 +60,24 @@ function move(state, id, beforeId) {
   return { ...state, order };
 }
 
-module.exports = { empty, normalize, visible, removed, remove, restore, move };
+function edit(state, id, platform, label, keys) {
+  const base = defaultById.get(id);
+  if (!base) {
+    const c = state.custom[id];
+    if (!c) return state;
+    return { ...state, custom: { ...state.custom, [id]: { label, keys: { ...c.keys, [platform]: keys } } } };
+  }
+  const prev = state.edits[id] || {};
+  const next = {};
+  if (label !== base.label) next.label = label;
+  const nextKeys = { ...(prev.keys || {}) };
+  if (keys !== base.keys[platform]) nextKeys[platform] = keys;
+  else delete nextKeys[platform];
+  if (Object.keys(nextKeys).length) next.keys = nextKeys;
+  const edits = { ...state.edits };
+  if (Object.keys(next).length) edits[id] = next;
+  else delete edits[id];
+  return { ...state, edits };
+}
+
+module.exports = { empty, normalize, visible, removed, remove, restore, move, edit };
