@@ -47,3 +47,7 @@ Visual Studio Code (VS Code) の左のアクティビティバーに「ショー
 | `src/store.js` | 削除・並べ替え・編集などの処理 |
 | `src/extension.js` | VS Code とのやり取り |
 | `media/` | 画面の表示、キー表記の読み取り、アイコン |
+
+## ライセンス
+
+[MIT](LICENSE)
