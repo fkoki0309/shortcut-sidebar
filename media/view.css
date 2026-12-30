@@ -95,6 +95,20 @@ kbd {
   white-space: nowrap;
 }
 
+/* 追加・編集フォーム */
+.form {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px 12px;
+  margin-bottom: 4px;
+  background: var(--vscode-list-hoverBackground);
+}
+.form label { display: grid; gap: 3px; font-size: 0.9em; }
+.form p { margin: 0; }
+.hint { color: var(--vscode-descriptionForeground); font-size: 0.85em; }
+.error { color: var(--vscode-errorForeground); font-size: 0.9em; }
+.buttons { display: flex; gap: 6px; }
+
 .empty { padding: 12px; color: var(--vscode-descriptionForeground); }
 .empty p { margin: 0 0 10px; }
 
