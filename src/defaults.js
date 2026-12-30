@@ -11,6 +11,15 @@ const rows = [
   ['workbench.action.terminal.toggleTerminal', 'ターミナルの表示 / 非表示', 'ctrl+`', 'ctrl+`', undefined,
     { win: 'JIS配列では Ctrl+@', mac: 'JIS配列では ⌃⇧@' }],
   ['workbench.action.toggleSidebarVisibility', 'サイドバーの表示 / 非表示', 'ctrl+b', 'cmd+b'],
+  ['editor.action.moveLinesUpAction', '行を上へ移動', 'alt+up', 'alt+up'],
+  ['editor.action.moveLinesDownAction', '行を下へ移動', 'alt+down', 'alt+down'],
+  ['editor.action.copyLinesDownAction', '行を下にコピー', 'shift+alt+down', 'shift+alt+down', 'ctrl+shift+alt+down'],
+  ['editor.action.deleteLines', '行を削除', 'ctrl+shift+k', 'shift+cmd+k'],
+  ['editor.action.formatDocument', 'コードを整形', 'shift+alt+f', 'shift+alt+f', 'ctrl+shift+i'],
+  ['editor.action.revealDefinition', '定義へ移動', 'f12', 'f12'],
+  ['editor.action.rename', '変数名などを一括変更', 'f2', 'f2'],
+  ['editor.action.quickFix', 'クイックフィックス', 'ctrl+.', 'cmd+.'],
+  ['editor.action.startFindReplaceAction', 'ファイル内で置換', 'ctrl+h', 'alt+cmd+f'],
 ];
 
 module.exports = rows.map(([id, label, win, mac, linux, note]) => ({
