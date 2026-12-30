@@ -139,6 +139,7 @@ class ShortcutView {
 }
 
 function activate(context) {
+  context.globalState.setKeysForSync([STATE_KEY]);
   const view = new ShortcutView(context);
   const command = (id, fn) => vscode.commands.registerCommand(`shortcutSidebar.${id}`, fn);
   context.subscriptions.push(
