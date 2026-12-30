@@ -80,4 +80,13 @@ function edit(state, id, platform, label, keys) {
   return { ...state, edits };
 }
 
-module.exports = { empty, normalize, visible, removed, remove, restore, move, edit };
+/** 追加した項目はすぐ目に入るように一番上へ置く。 */
+function add(state, id, platform, label, keys) {
+  return {
+    ...state,
+    custom: { ...state.custom, [id]: { label, keys: { [platform]: keys } } },
+    order: [id, ...state.order],
+  };
+}
+
+module.exports = { empty, normalize, visible, removed, remove, restore, move, edit, add };
